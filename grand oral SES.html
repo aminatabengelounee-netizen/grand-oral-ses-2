@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Oral SES — Stratification & Luxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8973e;
+    --gold-light: #d4b45a;
+    --dark: #0e0e0e;
+    --dark-2: #1a1a1a;
+    --dark-3: #242424;
+    --cream: #f5f0e8;
+    --cream-2: #ede6d6;
+    --text: #e8e0d0;
+    --muted: #8a8070;
+    --accent: #c4a882;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark-2);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 2rem 0 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+  }
+
+  .header-top {
+    padding: 0 2rem 1.5rem;
+  }
+
+  .subject-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--cream);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .question-banner {
+    background: linear-gradient(135deg, #1c1710, #211d10);
+    border-top: 1px solid #2e2818;
+    border-bottom: 1px solid #2e2818;
+    padding: 0.7rem 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 0.9rem;
+  }
+
+  /* NAV TABS */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--dark-2);
+    padding: 0 2rem;
+    border-top: 1px solid #222;
+  }
+
+  nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.8rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  nav button:hover { color: var(--cream); }
+  nav button.active {
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* LAYOUT */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .tab-content { display: none; animation: fadeIn 0.35s ease; }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── TAB 1 : PLAN ─── */
+  .plan-intro {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .plan-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .plan-part-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .plan-part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .plan-sub {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--dark-3);
+    border-radius: 4px;
+    border: 1px solid #2a2a2a;
+    align-items: flex-start;
+  }
+
+  .plan-sub-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 700;
+    min-width: 20px;
+    margin-top: 2px;
+  }
+
+  .plan-sub-text {
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .plan-sub-text strong {
+    color: var(--cream);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .plan-sub-text span {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .plan-connector {
+    text-align: center;
+    padding: 1.2rem 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .plan-connector::before {
+    content: "⬇";
+    display: block;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ─── TAB 2 : DISCOURS ─── */
+  .speech-section {
+    margin-bottom: 3rem;
+  }
+
+  .speech-tag {
+    display: inline-block;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .speech-tag.green { background: #5a8a5a; color: #d0ead0; }
+  .speech-tag.blue  { background: #3a5a8a; color: #c8d8f0; }
+  .speech-tag.transition-tag { background: #5a3a6a; color: #e0c8f0; }
+  .speech-tag.conclusion-tag { background: #8a3a3a; color: #f0c8c8; }
+
+  .speech-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .speech-sub-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin: 1.5rem 0 0.6rem;
+  }
+
+  .speech-text {
+    font-size: 0.92rem;
+    color: #c8c0b0;
+    line-height: 1.85;
+  }
+
+  .speech-text p { margin-bottom: 0.9rem; }
+
+  .highlight-concept {
+    background: rgba(184,151,62,0.1);
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem;
+    margin: 1rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.88rem;
+    color: var(--accent);
+  }
+
+  .transition-box {
+    background: linear-gradient(135deg, #1e1530, #1a1020);
+    border: 1px solid #3a2a50;
+    border-left: 3px solid #8a60c0;
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .transition-box .transition-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #8a60c0;
+    margin-bottom: 0.5rem;
+  }
+
+  .transition-box p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #c8b0e8;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .speech-divider {
+    border: none;
+    border-top: 1px solid #222;
+    margin: 2.5rem 0;
+  }
+
+  /* ─── TAB 3 : QUESTIONS ─── */
+  .questions-intro {
+    background: var(--dark-3);
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .q-category {
+    margin-bottom: 2.5rem;
+  }
+
+  .q-category-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .q-category-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #2a2a2a;
+  }
+
+  .q-item {
+    background: var(--dark-3);
+    border: 1px solid #252525;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .q-item:hover { border-color: #3a3530; }
+
+  .q-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    user-select: none;
+  }
+
+  .q-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    min-width: 24px;
+    margin-top: 1px;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .q-toggle {
+    color: var(--muted);
+    font-size: 1rem;
+    transition: transform 0.25s;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .q-item.open .q-toggle { transform: rotate(180deg); color: var(--gold); }
+
+  .q-answer {
+    display: none;
+    padding: 0 1.2rem 1rem 3.2rem;
+    font-size: 0.85rem;
+    color: #a8a098;
+    line-height: 1.75;
+    border-top: 1px solid #252525;
+    padding-top: 0.8rem;
+  }
+
+  .q-item.open .q-answer { display: block; }
+
+  .q-answer strong { color: var(--accent); font-weight: 500; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  @media (max-width: 600px) {
+    nav button { padding: 0.9rem 1rem; font-size: 0.7rem; }
+    header h1 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="subject-tag">Grand Oral · Sciences Économiques et Sociales</div>
+    <h1>Peut-on faire <em>semblant</em> d'appartenir aux classes supérieures&nbsp;?</h1>
+  </div>
+  <div class="question-banner">
+    Stratification sociale, socialisation anticipatrice et luxe — Robert K. Merton · Thorstein Veblen · Pierre Bourdieu
+  </div>
+  <nav>
+    <button class="active" onclick="showTab('plan', this)">📋 Plan</button>
+    <button onclick="showTab('discours', this)">🎙️ Discours</button>
+    <button onclick="showTab('questions', this)">❓ Questions du jury</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ═══════════════ TAB 1 : PLAN ═══════════════ -->
+  <div id="plan" class="tab-content active">
+
+    <p class="plan-intro">Fiche de plan synthétique à garder en mémoire pour la présentation orale (5 minutes).</p>
+
+    <!-- INTRO -->
+    <div class="plan-block">
+      <div class="plan-part-label">Introduction</div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">↗</div>
+        <div class="plan-sub-text">
+          <strong>Accroche</strong>
+          <span>Logos Louis Vuitton omniprésents sur TikTok / dans la rue, chez les jeunes — paradoxe avec les inégalités persistantes</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">📖</div>
+        <div class="plan-sub-text">
+          <strong>Définitions</strong>
+          <span>Stratification sociale (pouvoir, prestige, richesse) · Classes supérieures (bourgeoisie + milieux favorisés)</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">❓</div>
+        <div class="plan-sub-text">
+          <strong>Problématique</strong>
+          <span>Peut-on faire semblant d'appartenir aux classes supérieures de la société ?</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-connector">Partie I</div>
+
+    <!-- PARTIE I -->
+    <div class="plan-block">
+      <div class="plan-part-label">Partie I</div>
+      <div class="plan-part-title">Le mimétisme et la socialisation anticipatrice comme stratégie d'intégration visuelle</div>
+
+      <div class="plan-sub">
+        <div class="plan-sub-letter">A</div>
+        <div class="plan-sub-text">
+          <strong>Merton : le groupe de référence comme cible</strong>
+          <span>Fonctionnalisme · Socialisation anticipatrice · Rupture avec le groupe d'appartenance · Intériorisation des codes</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">B</div>
+        <div class="plan-sub-text">
+          <strong>Veblen & réseaux sociaux : consommation ostentatoire et contrefaçon</strong>
+          <span>Effet Veblen · Faux sac LV = "triche rationnelle" · Capital symbolique · Culture du paraître numérique (TikTok/Instagram)</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">C</div>
+        <div class="plan-sub-text">
+          <strong>Bourdieu & Match Point : le mimétisme culturel</strong>
+          <span>Culture légitime · Capital culturel (opéra, peinture, littérature) · Se fondre dans le décor · Éviter d'être démasqué</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-connector">Partie II</div>
+
+    <!-- PARTIE II -->
+    <div class="plan-block">
+      <div class="plan-part-label">Partie II</div>
+      <div class="plan-part-title">Une illusion de mobilité sociale face aux stratégies de fermeture des classes supérieures</div>
+
+      <div class="plan-sub">
+        <div class="plan-sub-letter">A</div>
+        <div class="plan-sub-text">
+          <strong>Mobilité subjective vs réalité statistique</strong>
+          <span>Mobilité sociale virtuelle · Revenus inchangés · Frustration relative · Illusion de l'accessible</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">B</div>
+        <div class="plan-sub-text">
+          <strong>La contre-attaque des ultra-riches : le Quiet Luxury</strong>
+          <span>Fuite devant le logo · Loro Piana / The Row · Code secret invisible · Distinction bourgeoisie ≠ parvenus · Réaction des marques (capsules exclusives)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-connector">Conclusion</div>
+
+    <!-- CONCLUSION -->
+    <div class="plan-block">
+      <div class="plan-part-label">Conclusion</div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">✓</div>
+        <div class="plan-sub-text">
+          <strong>Bilan</strong>
+          <span>Intégration visuelle temporairement possible (mimétisme) mais illusoire → frustration relative + Quiet Luxury = verrouillage</span>
+        </div>
+      </div>
+      <div class="plan-sub">
+        <div class="plan-sub-letter">↗</div>
+        <div class="plan-sub-text">
+          <strong>Ouverture</strong>
+          <span>Essor de la seconde main authentique (Vinted, Vestiaire Collective) : abandon du faux pour un accès "honnête" aux codes du luxe ?</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ TAB 2 : DISCOURS ═══════════════ -->
+  <div id="discours" class="tab-content">
+
+    <!-- INTRODUCTION -->
+    <div class="speech-section">
+      <span class="speech-tag">Introduction</span>
+      <div class="speech-title">Accroche & problématique</div>
+      <div class="speech-text">
+        <p>Aujourd'hui, sur TikTok ou dans la rue, les logos de luxe — le monogramme Louis Vuitton, le double C de Chanel — sont omniprésents, notamment chez les jeunes. Pourtant, les inégalités économiques restent bien réelles : en France, les 10 % les plus riches détiennent toujours une part disproportionnée du patrimoine national. Comment expliquer ce paradoxe où le luxe semble accessible à tous alors que la structure sociale demeure profondément hiérarchisée ?</p>
+        <p>Pour répondre à cette question, il convient de définir deux notions clés. La <strong>stratification sociale</strong> désigne la division de la société en groupes hiérarchisés — les classes sociales — selon le pouvoir, le prestige et la richesse. Les <strong>classes supérieures</strong>, quant à elles, englobent la bourgeoisie traditionnelle et les milieux sociaux favorisés : une définition volontairement large qui nous permet d'envisager ces groupes sans nous limiter aux seuls critères financiers.</p>
+        <div class="highlight-concept">
+          <strong>Problématique :</strong> Peut-on faire semblant d'appartenir aux classes supérieures de la société ?
+        </div>
+        <p>Pour y répondre, nous verrons dans un premier temps comment le <strong>mimétisme et la contrefaçon</strong> sont utilisés comme des outils de socialisation anticipatrice pour intégrer visuellement les milieux favorisés. Puis, dans un second temps, nous analyserons comment cette stratégie se heurte à la <strong>réaction des ultra-riches</strong>, transformant la mobilité sociale en une simple illusion génératrice de frustration.</p>
+      </div>
+    </div>
+
+    <hr class="speech-divider">
+
+    <!-- PARTIE I -->
+    <div class="speech-section">
+      <span class="speech-tag green">Partie I</span>
+      <div class="speech-title">Le mimétisme et la socialisation anticipatrice comme stratégie d'intégration visuelle</div>
+
+      <div class="speech-sub-title">A — Merton et le groupe de référence comme cible</div>
+      <div class="speech-text">
+        <p>Pour comprendre ce phénomène, il faut d'abord mobiliser le cadre théorique de <strong>Robert K. Merton</strong>, sociologue fonctionnaliste américain du XXe siècle. Selon le fonctionnalisme, les différents groupes de la société ont chacun une fonction définie et contribuent à l'équilibre global de l'ensemble social. Dans ce cadre, Merton élabore le concept de <strong>socialisation anticipatrice</strong>.</p>
+        <p>Ce mécanisme désigne le processus par lequel un individu adopte les normes et les valeurs d'un <em>groupe de référence</em> — ici, les classes supérieures — auquel il aspire à appartenir, en rupture partielle avec son <em>groupe d'appartenance</em> d'origine. En d'autres termes, l'individu commence à se comporter, à consommer et à parler comme ceux qu'il admire, avant même d'avoir réellement intégré ce milieu social. Cette stratégie suppose un effort intense : il faut intérioriser des codes culturels qui ne sont pas les siens à la naissance, redoubler d'attention pour ne jamais se trahir.</p>
+      </div>
+
+      <div class="speech-sub-title">B — Veblen, la contrefaçon et le culte du paraître numérique</div>
+      <div class="speech-text">
+        <p>Cette socialisation anticipatrice se matérialise concrètement à travers ce que <strong>Thorstein Veblen</strong>, économiste et sociologue américain du XIXe siècle, appelle la <em>consommation ostentatoire</em>. On n'achète pas un bien de luxe pour son utilité pratique, mais pour sa capacité à afficher publiquement un statut social et un prestige. La valeur du produit, c'est avant tout sa visibilité.</p>
+        <p>C'est là qu'intervient la <strong>contrefaçon</strong>, et notamment le cas emblématique du faux sac Louis Vuitton — la marque la plus contrefaite au monde. Pour l'individu qui n'a pas le capital économique nécessaire, acheter une imitation constitue une <em>triche rationnelle</em> : il s'approprie le capital symbolique du logo pour s'intégrer visuellement dans un milieu supérieur et obtenir un respect social immédiat. Il ne possède pas la richesse, mais il en affiche le signe.</p>
+        <div class="highlight-concept">
+          Avec les réseaux sociaux — TikTok, Instagram —, ce phénomène est aujourd'hui amplifié à l'extrême. On assiste à une véritable <strong>culture du paraître numérique</strong> : la mise en scène d'objets de luxe, vrais ou faux, permet de construire une identité sociale fictive et valorisante devant des milliers d'observateurs.
+        </div>
+      </div>
+
+      <div class="speech-sub-title">C — Bourdieu et Match Point : l'imitation culturelle</div>
+      <div class="speech-text">
+        <p>Mais faire semblant ne se limite pas aux objets. C'est ce que nous montre le film <em>Match Point</em> de Woody Allen, que l'on peut analyser à travers la grille de lecture de <strong>Pierre Bourdieu</strong>. Le protagoniste est un jeune professeur de tennis issu d'un milieu modeste, qui donne des leçons à une famille de la haute bourgeoisie londonienne et finit par s'y marier. Son ambition : acquérir ce que Bourdieu appelle la <em>culture légitime</em>.</p>
+        <p>Pour se fondre dans ce nouveau milieu et éviter d'être démasqué comme un intrus, il doit maîtriser le <strong>capital culturel</strong> propre aux classes supérieures : savoir parler d'opéra, de peinture, de littérature, avec l'aisance naturelle de ceux qui ont baigné dedans depuis l'enfance. Ce n'est plus le logo sur le sac qui compte, mais la manière d'être, de se tenir, de converser — des codes infiniment plus difficiles à imiter que le monogramme d'un sac.</p>
+      </div>
+    </div>
+
+    <!-- TRANSITION -->
+    <div class="transition-box">
+      <div class="transition-label">Transition I → II</div>
+      <p>Ainsi, qu'il s'agisse d'objets contrefaits ou de mimétisme culturel, ces stratégies permettent une intégration <em>visuelle et superficielle</em> dans les milieux favorisés. Mais cette façade résiste-t-elle à l'épreuve du temps ? Nous allons voir que les classes supérieures ne restent pas passives face à cette appropriation, et que la mobilité sociale à laquelle aspire l'individu demeure, en réalité, une profonde illusion.</p>
+    </div>
+
+    <!-- PARTIE II -->
+    <div class="speech-section">
+      <span class="speech-tag blue">Partie II</span>
+      <div class="speech-title">Une illusion de mobilité sociale face aux stratégies de fermeture des classes supérieures</div>
+
+      <div class="speech-sub-title">A — Mobilité subjective contre réalité statistique</div>
+      <div class="speech-text">
+        <p>Porter un faux sac de luxe procure ce que l'on peut appeler une <strong>mobilité sociale subjective</strong> : dans le regard des passants, on a l'air d'avoir réussi. Mais la réalité statistique est implacable : cela ne modifie absolument rien à la position réelle de l'individu dans la structure sociale. Ses revenus restent les mêmes, son emploi aussi, son capital culturel accumulé depuis l'enfance non plus. <em>L'ascenseur social est purement virtuel.</em></p>
+        <p>C'est là que se révèle le piège de la <strong>frustration relative</strong>. L'émergence d'une classe très aisée et hyper-visible — amplifiée par les réseaux sociaux — crée une illusion de l'accessible : le jeune voit le luxe partout, pense pouvoir l'effleurer via des objets, mais se heurte au blocage réel des portes de la haute société. Ne pas pouvoir accéder concrètement à ce style de vie, malgré tous les efforts de mimétisme, engendre une immense frustration sociale. C'est la limite fondamentale de la théorie de Merton : aspirer au groupe de référence peut, si la mobilité réelle est impossible, générer plus de souffrance que de succès.</p>
+      </div>
+
+      <div class="speech-sub-title">B — La contre-attaque des ultra-riches : le Quiet Luxury</div>
+      <div class="speech-text">
+        <p>Face à l'appropriation de leurs codes par les classes populaires et moyennes, les ultra-riches ne restent pas immobiles : ils <strong>changent les règles du jeu</strong> pour maintenir la distance sociale. C'est le phénomène du <em>Quiet Luxury</em>, ou luxe discret, incarné par des marques comme <strong>Loro Piana</strong> ou <strong>The Row</strong>.</p>
+        <p>Le principe est simple et redoutable : exit les logos visibles, place aux matières exceptionnelles, aux coupes parfaites, à l'absence totale de signalétique ostentatoire. Le vrai luxe devient un <em>code secret</em>, illisible pour les non-initiés. Dès lors, la stratégie du faux sac à logo — qui s'appuyait justement sur la visibilité du signe — devient totalement inefficace. On ne peut pas contrefaire quelque chose qui, par définition, n'affiche rien.</p>
+        <div class="highlight-concept">
+          Ce mécanisme opère une <strong>distinction nette</strong> entre la bourgeoisie traditionnelle — qui maîtrise ces codes chiffrés et discrets depuis des générations — et les <em>parvenus</em>, ou nouveaux riches, qui restent attachés aux signes ostentatoires. Les marques de haute couture elles-mêmes s'adaptent, en créant des collections capsules ultra-exclusives et épurées, verrouillant ainsi l'entre-soi de leurs clients les plus fortunés.
+        </div>
+        <p>En définitive, la frontière entre les classes ne disparaît pas : elle se déplace simplement, se rendant <em>encore plus imperméable</em> pour ceux qui cherchent à la franchir par le seul paraître.</p>
+      </div>
+    </div>
+
+    <!-- CONCLUSION -->
+    <hr class="speech-divider">
+    <div class="speech-section">
+      <span class="speech-tag conclusion-tag">Conclusion</span>
+      <div class="speech-title">Bilan & ouverture</div>
+      <div class="speech-text">
+        <p>En conclusion, faire semblant d'appartenir aux milieux favorisés est temporairement possible sur le plan de l'image, grâce au mécanisme de socialisation anticipatrice décrit par Merton et au marché de la contrefaçon analysé par Veblen. Cependant, cette stratégie montre rapidement ses limites : elle pousse les ultra-riches à se barricader derrière le Quiet Luxury, et enferme les individus dans une simple illusion de mobilité sociale, génératrice d'une profonde frustration relative.</p>
+        <p>Ce besoin d'afficher la réussite par l'objet rappelle le mythe du <strong>rêve américain</strong>, où la consommation reste le symbole ultime de l'ascension sociale — un horizon toujours promis, jamais tout à fait atteint.</p>
+        <div class="highlight-concept">
+          <strong>Ouverture :</strong> Avec l'essor fulgurant de la seconde main authentique — Vinted, Vestiaire Collective —, peut-on se demander si les jeunes vont progressivement abandonner le faux pour privilégier un accès <em>« honnête »</em> et plus durable aux véritables codes du luxe ? Ce serait un renversement fascinant : non plus imiter, mais s'approprier légitimement.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ TAB 3 : QUESTIONS ═══════════════ -->
+  <div id="questions" class="tab-content">
+
+    <div class="questions-intro">
+      Le jury dispose de 10 minutes pour poser des questions après votre présentation. Voici les questions les plus probables, classées par thème, avec des pistes de réponses développées.
+    </div>
+
+    <!-- CAT 1 -->
+    <div class="q-category">
+      <div class="q-category-label">Sur les auteurs et concepts</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">01</span>
+          <span class="q-text">Pouvez-vous expliquer plus précisément ce que Merton entend par « socialisation anticipatrice » et en quoi elle diffère de la socialisation ordinaire ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          La <strong>socialisation ordinaire</strong> est le processus par lequel on intériorise les normes et valeurs du groupe auquel on appartient déjà (famille, classe sociale d'origine, école). La <strong>socialisation anticipatrice</strong>, elle, est une rupture : l'individu adopte les codes d'un groupe auquel il n'appartient <em>pas encore</em> — son groupe de référence. C'est une projection vers un avenir souhaité. Concrètement, un jeune issu d'un milieu modeste qui commence à fréquenter des cercles aisés va progressivement changer sa façon de parler, de se vêtir, de consommer — avant même d'être reconnu comme membre de ce groupe.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">02</span>
+          <span class="q-text">Quelle différence y a-t-il entre le capital économique, le capital culturel et le capital symbolique chez Bourdieu ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          Pour Bourdieu, les individus disposent de différentes formes de capital qui déterminent leur position sociale. Le <strong>capital économique</strong> désigne les ressources financières et patrimoniales. Le <strong>capital culturel</strong> regroupe les connaissances, diplômes, pratiques culturelles (maîtriser l'opéra, la peinture…) — il peut être incorporé (dans les habitudes), objectivé (livres, œuvres) ou institutionnalisé (diplômes). Le <strong>capital symbolique</strong> est plus transversal : c'est le prestige, la reconnaissance, l'autorité qu'un individu détient aux yeux des autres. La contrefaçon tente d'emprunter du capital symbolique (le prestige du logo LV) sans avoir le capital économique correspondant.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">03</span>
+          <span class="q-text">Veblen parle de « consommation ostentatoire » : ce phénomène est-il uniquement propre aux classes supérieures ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          Non, c'est précisément l'intérêt du phénomène. Veblen l'observait initialement chez la « classe de loisir » (les riches), mais il s'est démocratisé. Aujourd'hui, la consommation ostentatoire touche toutes les couches sociales qui cherchent à <em>signaler</em> leur statut ou à en imiter un supérieur. C'est même l'un des moteurs de la contrefaçon : des individus aux revenus modestes adoptent la logique ostentatoire veblenienne avec des moyens limités, en achetant des imitations. Cela montre que le désir de reconnaissance sociale est universel, même si les moyens d'y répondre varient énormément.
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 2 -->
+    <div class="q-category">
+      <div class="q-category-label">Sur la structure et l'argumentation</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">04</span>
+          <span class="q-text">Votre sujet porte sur le fait de « faire semblant » : n'y a-t-il pas une dimension éthique ou morale à aborder ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          C'est une question pertinente. Mon angle est volontairement sociologique et non moral : il s'agit de comprendre, non de juger. Cela dit, on peut noter que la contrefaçon soulève des questions éthiques réelles — financement de réseaux criminels, conditions de production douteuses — mais aussi que la société elle-même génère ce comportement en valorisant l'apparence. Si les individus "trichent", c'est aussi parce que le système social valorise la consommation comme marqueur de réussite. La critique du "faire semblant" doit donc aussi s'adresser aux structures qui rendent ce semblant nécessaire.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">05</span>
+          <span class="q-text">Le Quiet Luxury est-il vraiment une « stratégie » consciente des ultra-riches, ou plutôt une évolution naturelle des goûts ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          C'est une excellente nuance. Du point de vue sociologique, il n'est pas nécessaire que la stratégie soit consciente pour être efficace — c'est d'ailleurs tout le sens de la notion d'<strong>habitus</strong> chez Bourdieu. Les ultra-riches n'organisent pas de réunion secrète pour décider de changer de codes vestimentaires : ce changement s'opère naturellement, de l'intérieur du champ social. Ils perçoivent intuitivement que leurs signes distinctifs sont "contaminés" par la diffusion de masse et cherchent de nouvelles formes de distinction. C'est un mécanisme social spontané, mais dont l'effet de fermeture sociale est bien réel.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">06</span>
+          <span class="q-text">Pourquoi avoir choisi le film Match Point comme référence ? N'est-ce pas une œuvre de fiction et donc peu fiable pour une démonstration ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          La fiction peut être une entrée légitime en sciences sociales si elle est utilisée comme une <em>illustration</em> d'un mécanisme théorique, non comme une preuve empirique. Match Point illustre avec une précision remarquable le concept bourdieusien de capital culturel et l'imposture sociale — Allen lui-même s'est inspiré de l'observation sociale. On l'utilise ici pour rendre concret un mécanisme abstrait (la maîtrise du capital culturel comme condition d'intégration), pas pour démontrer un fait statistique. En cela, c'est un outil pédagogique valide, à condition de ne pas lui faire dire plus qu'il ne montre.
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 3 -->
+    <div class="q-category">
+      <div class="q-category-label">Sur l'actualité et les limites</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">07</span>
+          <span class="q-text">La mobilité sociale en France est-elle vraiment aussi bloquée que vous le dites ? N'y a-t-il pas des exemples de vraie ascension sociale ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          La mobilité sociale existe bien, mais elle est statistiquement limitée. En France, la mobilité <em>intergénérationnelle</em> est relativement faible comparée à d'autres pays : un enfant de cadre a beaucoup plus de chances de devenir cadre à son tour qu'un enfant d'ouvrier. Les études de l'INSEE montrent une forte <strong>reproduction sociale</strong>. Il y a bien sûr des exceptions — des "autodidactes" qui réussissent — mais ces trajectoires remarquables sont précisément remarquables parce qu'elles sont rares. La reproduction sociale reste la règle statistique, l'ascension l'exception. C'est justement ce décalage entre la perception d'une société méritocratique ouverte et la réalité des inégalités persistantes qui génère la frustration relative évoquée dans mon exposé.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">08</span>
+          <span class="q-text">Les réseaux sociaux ne permettent-ils pas aussi une vraie ascension sociale (influenceurs, youtubeurs…) et pas seulement une illusion ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          C'est une nuance importante à apporter. Les réseaux sociaux ont effectivement créé de <em>nouveaux chemins d'ascension</em> économique réelle pour une minorité : certains influenceurs génèrent des revenus très élevés et accèdent matériellement à un niveau de vie supérieur. Cependant, deux limites s'imposent. Premièrement, ces cas sont statistiquement très rares. Deuxièmement — et c'est sociologiquement intéressant — même ces "nouveaux riches" numériques se heurtent souvent à la fermeture de la haute bourgeoisie traditionnelle : ils ont le capital économique mais pas le capital culturel ni le capital social (les réseaux relationnels). Ils illustrent parfois eux-mêmes le phénomène des parvenus, face au Quiet Luxury des bourgeoisies établies.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">09</span>
+          <span class="q-text">Votre ouverture évoque la seconde main (Vinted, Vestiaire Collective) : en quoi serait-ce différent de la contrefaçon ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          La différence est fondamentale sur plusieurs plans. Premièrement, <strong>l'authenticité</strong> : acheter un vrai sac Chanel d'occasion, c'est accéder à l'objet réel, avec sa valeur symbolique pleine et entière — sans tromperie. Deuxièmement, <strong>l'honnêteté sociale</strong> : le consommateur assume ne pas avoir acheté neuf, ce qui témoigne d'une forme de pragmatisme plus que d'imposture. Troisièmement, il y a un changement de <em>valeurs</em> : la seconde main valorise aussi la durabilité, l'écologie, le sens du bon plan — autant de codes culturels qui commencent eux-mêmes à devenir distinctifs dans certains milieux. C'est une stratégie d'intégration plus durable et moins génératrice de frustration que la contrefaçon.
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-header">
+          <span class="q-number">10</span>
+          <span class="q-text">Votre sujet ne concerne-t-il que les jeunes ? Les adultes ne cherchent-ils pas eux aussi à « faire semblant » ?</span>
+          <span class="q-toggle">▾</span>
+        </div>
+        <div class="q-answer">
+          Non, le phénomène n'est pas propre aux jeunes — j'ai utilisé les jeunes comme accroche contemporaine car ils en sont une illustration visible et documentée sur les réseaux sociaux. Mais Veblen décrivait déjà la consommation ostentatoire au XIXe siècle, bien avant TikTok. On retrouve ce mécanisme à tous les âges et dans de nombreux contextes : dans le monde professionnel (codes vestimentaires pour intégrer un milieu), dans les dynamiques résidentielles (habiter un quartier "chic"), ou encore dans les loisirs. Ce que les jeunes font aujourd'hui avec la contrefaçon de luxe, les adultes le font peut-être avec le quartier où ils habitent, le club où ils jouent au golf, ou les écoles où ils inscrivent leurs enfants.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleQ(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
